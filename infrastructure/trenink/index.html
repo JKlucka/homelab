@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tréninkový rozpis</title>
+<style>
+:root{
+  --bg:#f6f5f1;--card:#ffffff;--text:#1d1d1b;--muted:#6b6a65;--line:#e4e2dc;
+  --green:#2f8f5b;--green-bg:#e3f3ea;--orange:#c9731c;--orange-bg:#fbeedf;--red:#c0392b;--red-bg:#f8e3e0;
+  --accent:#1d1d1b;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#151513;--card:#1f1f1c;--text:#eceae4;--muted:#9c9a93;--line:#33322e;
+    --green:#5cc08a;--green-bg:#1d3327;--orange:#e9a25a;--orange-bg:#3a2a19;--red:#e57263;--red-bg:#3a1f1b;--accent:#eceae4;
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding:24px 16px 48px}
+h1{font-size:1.7rem;margin:0 0 4px}
+h2{font-size:1.2rem;margin:32px 0 12px}
+.sub{color:var(--muted);margin:0 0 20px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.tab{border:2px solid var(--line);background:var(--card);color:var(--text);padding:8px 14px;border-radius:999px;font:inherit;font-weight:600;cursor:pointer}
+.tab[data-t="g"].on{border-color:var(--green);background:var(--green-bg);color:var(--green)}
+.tab[data-t="o"].on{border-color:var(--orange);background:var(--orange-bg);color:var(--orange)}
+.tab[data-t="r"].on{border-color:var(--red);background:var(--red-bg);color:var(--red)}
+.tier{display:none}.tier.on{display:block}
+.intro{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin-bottom:12px;color:var(--muted)}
+.day{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:10px}
+.day.off{opacity:.6}
+.dh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+.dn{font-weight:700}
+.tag{font-size:.8rem;color:var(--muted)}
+table{width:100%;border-collapse:collapse;margin-top:8px;font-size:.95rem}
+td{padding:6px 0;border-top:1px solid var(--line);vertical-align:top}
+td.n{color:var(--muted);width:1.6em}
+td.s{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;padding-left:10px}
+.opt{color:var(--muted);font-size:.85rem}
+p.note{margin:8px 0 0;color:var(--muted);font-size:.9rem}
+ul.rules{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px 14px 34px;margin:0}
+ul.rules li{margin:4px 0}
+.ret{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.ret div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.ret b{display:block}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:6px}
+.wk{border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:8px;padding:10px 0;font:inherit;font-size:.85rem;cursor:pointer}
+.wk.g{background:var(--green-bg);border-color:var(--green);color:var(--green);font-weight:700}
+.wk.o{background:var(--orange-bg);border-color:var(--orange);color:var(--orange);font-weight:700}
+.wk.r{background:var(--red-bg);border-color:var(--red);color:var(--red);font-weight:700}
+.wk.x{text-decoration:line-through;color:var(--muted)}
+.legend{color:var(--muted);font-size:.85rem;margin:8px 0 0}
+@media print{.tabs,.grid,.legend,#trk{display:none}.tier{display:block!important;break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Tréninkový rozpis</h1>
+<p class="sub">V neděli večer si vyber barvu příštího týdne. Nižší režim není selhání, je to plán.</p>
+
+<div class="tabs">
+  <button class="tab on" data-t="g">🟢 Plný</button>
+  <button class="tab" data-t="o">🟠 Úsporný</button>
+  <button class="tab" data-t="r">🔴 Minimální</button>
+</div>
+
+<!-- PLNÝ -->
+<section class="tier on" id="g">
+  <div class="intro">Cca 4,5–5 h týdně. Cviky jsou seřazené podle důležitosti: když dojde čas, škrtej odspodu. Bench, dřep a RDL: série a váhy podle sekce Progrese (prvních 6 týdnů 3 × 8).</div>
+
+  <div class="day"><div class="dh"><span class="dn">Pondělí – vršek (tlaky + tahy)</span><span class="tag">do 40 min</span></div>
+  <table>
+    <tr><td class="n">1</td><td>Bench press</td><td class="s">4 × 6–8</td></tr>
+    <tr><td class="n">2</td><td>Přítahy velké činky v předklonu</td><td class="s">4 × 8</td></tr>
+    <tr><td class="n">3</td><td>Tlak nad hlavu (ramena)</td><td class="s">3 × 8–10</td></tr>
+    <tr><td class="n">4</td><td>Bicepsový zdvih s činkou</td><td class="s">3 × 10–12</td></tr>
+    <tr><td class="n">5</td><td>Triceps – stahování kladky / francouzský tlak</td><td class="s">3 × 10–12</td></tr>
+  </table></div>
+
+  <div class="day"><div class="dh"><span class="dn">Úterý – běh</span><span class="tag">~5 km</span></div>
+  <p class="note">Pohodové tempo, dá se při tom mluvit. Když je jen 20 minut, 3 km se počítají.</p></div>
+
+  <div class="day"><div class="dh"><span class="dn">Středa – nohy + core ⚓</span><span class="tag">do 40 min</span></div>
+  <table>
+    <tr><td class="n">1</td><td>Dřep</td><td class="s">4 × 6–8</td></tr>
+    <tr><td class="n">2</td><td>Rumunský mrtvý tah (RDL)</td><td class="s">4 × 8</td></tr>
+    <tr><td class="n">3</td><td>Výpony na lýtka</td><td class="s">3 × 12–15</td></tr>
+    <tr><td class="n">4</td><td>Plank</td><td class="s">3 × 40–60 s</td></tr>
+    <tr><td class="n">5</td><td>Dead bug (pomalu, bedra u země)</td><td class="s">3 × 8–10 / strana</td></tr>
+  </table>
+  <p class="note">Kotva týdne, ruší se až poslední. <b>Bonus v dobrý den:</b> odpoledne lehký běh 3–5 km (kroužek dcery).</p></div>
+
+  <div class="day off"><div class="dh"><span class="dn">Čtvrtek – volno / náhradní den</span></div>
+  <p class="note">Když vypadlo pondělí, úterý nebo středa, přesuň to sem. Když nic nevypadlo, je to odpočinek.</p></div>
+
+  <div class="day"><div class="dh"><span class="dn">Pátek – vršek (šikmý tlak + tahy)</span><span class="tag">do 40 min</span></div>
+  <table>
+    <tr><td class="n">1</td><td>Šikmý bench</td><td class="s">4 × 8</td></tr>
+    <tr><td class="n">2</td><td>Shyby – čisté + negativní</td><td class="s">viz Progrese</td></tr>
+    <tr><td class="n">3</td><td>Face-pulls</td><td class="s">3 × 15</td></tr>
+    <tr><td class="n">4</td><td>Kladivové zdvihy (biceps)</td><td class="s">3 × 10–12</td></tr>
+    <tr><td class="n">5</td><td>Triceps – kliky na bradlech / overhead extenze</td><td class="s">3 × 10–12</td></tr>
+  </table></div>
+
+  <div class="day"><div class="dh"><span class="dn">Sobota – s dětmi</span><span class="tag">aktivní odpočinek</span></div>
+  <p class="note">Kolo, procházka, výlet. Počítá se.</p></div>
+
+  <div class="day"><div class="dh"><span class="dn">Neděle – delší běh</span><span class="tag">7–10 km</span></div>
+  <p class="note">Bonus, ne povinnost. Když není čas, stačí 5 km.</p></div>
+</section>
+
+<!-- ÚSPORNÝ -->
+<section class="tier" id="o">
+  <div class="intro">Cca 2,5 h týdně, 4 dny. Pro týdny s prací na domě, termíny nebo rodinnými akcemi.</div>
+
+  <div class="day"><div class="dh"><span class="dn">Pondělí – vršek komplet</span><span class="tag">do 40 min</span></div>
+  <table>
+    <tr><td class="n">1</td><td>Bench press (rovný nebo šikmý)</td><td class="s">3 × 6–8</td></tr>
+    <tr><td class="n">2</td><td>Shyby (čisté + negativní) nebo přítahy velké činky</td><td class="s">3 série / 3 × 8</td></tr>
+    <tr><td class="n">3</td><td>Tlak nad hlavu</td><td class="s">3 × 8</td></tr>
+    <tr><td class="n">4</td><td>Face-pulls</td><td class="s">2 × 15</td></tr>
+    <tr><td class="n">5</td><td>Superset biceps + triceps</td><td class="s">2–3 × 10–12</td></tr>
+  </table></div>
+
+  <div class="day off"><div class="dh"><span class="dn">Úterý – volno</span></div></div>
+
+  <div class="day"><div class="dh"><span class="dn">Středa – nohy ⚓</span><span class="tag">25–35 min</span></div>
+  <table>
+    <tr><td class="n">1</td><td>Dřep</td><td class="s">3 × 6–8</td></tr>
+    <tr><td class="n">2</td><td>RDL</td><td class="s">3 × 8</td></tr>
+    <tr><td class="n">3</td><td>Výpony <span class="opt">(pokud je čas)</span></td><td class="s">2 × 15</td></tr>
+    <tr><td class="n">4</td><td>Plank <span class="opt">(pokud je čas)</span></td><td class="s">2 × 45 s</td></tr>
+  </table>
+  <p class="note">Bonus v dobrý den: odpoledne lehký běh.</p></div>
+
+  <div class="day off"><div class="dh"><span class="dn">Čtvrtek – volno / náhradní den</span></div>
+  <p class="note">Když vypadlo pondělí nebo středa, přesuň to sem.</p></div>
+
+  <div class="day off"><div class="dh"><span class="dn">Pátek – volno</span></div></div>
+
+  <div class="day"><div class="dh"><span class="dn">Sobota – s dětmi</span></div></div>
+
+  <div class="day"><div class="dh"><span class="dn">Neděle – běh</span><span class="tag">5–10 km</span></div></div>
+
+  <p class="note">Varianta při nedostatku termínů: 2× kombinovaný trénink – výklus 2–3 km jako rozcvička a hned zkrácená posilovna (3 hlavní cviky × 3 série).</p>
+</section>
+
+<!-- MINIMÁLNÍ -->
+<section class="tier" id="r">
+  <div class="intro">40–60 min týdně. Cíl není forma, ale nepřerušit zvyk. Platí i první týden po nemoci.</div>
+
+  <div class="day"><div class="dh"><span class="dn">Středa (+ kdykoliv 1× navíc) – doma celé tělo ⚓</span><span class="tag">15 min</span></div>
+  <table>
+    <tr><td class="n">1</td><td>Dřepy</td><td class="s">15</td></tr>
+    <tr><td class="n">2</td><td>Kliky</td><td class="s">10</td></tr>
+    <tr><td class="n">3</td><td>Výpady</td><td class="s">10 / noha</td></tr>
+    <tr><td class="n">4</td><td>Plank nebo dead bug</td><td class="s">30–45 s / 8 na stranu</td></tr>
+    <tr><td class="n">5</td><td>Přítahy (hrazda) / veslování s gumou</td><td class="s">10</td></tr>
+  </table>
+  <p class="note">3 kola, mezi koly 1 min pauza. Když je čas, klidně místo toho zkrácené nohy v posilovně (dřep + RDL, 2–3 série).</p></div>
+
+  <div class="day"><div class="dh"><span class="dn">Běh – jen v dobrý den</span><span class="tag">20–25 min</span></div>
+  <p class="note">Lehce. Po nemoci klidně svižná chůze.</p></div>
+
+  <div class="day"><div class="dh"><span class="dn">Sobota – s dětmi</span></div>
+  <p class="note">Kolo, procházka, výlet.</p></div>
+</section>
+
+<h2>Progrese – velké cviky</h2>
+<div class="day">
+  <div class="dh"><span class="dn">Fáze 1 – rozjezd (týdny 1–6)</span><span class="tag">3 × 8, start 45 kg</span></div>
+  <p class="note">Každý zelený týden přidej, pokud jsi zvládl všechny série s čistou technikou a aspoň 2 opakováními v rezervě. Orientačně:</p>
+  <table>
+    <tr><td><b>Týden</b></td><td class="s"><b>Dřep</b></td><td class="s"><b>RDL</b></td><td class="s"><b>Bench</b></td></tr>
+    <tr><td>1</td><td class="s">45</td><td class="s">45</td><td class="s">45</td></tr>
+    <tr><td>2</td><td class="s">50</td><td class="s">50</td><td class="s">47,5</td></tr>
+    <tr><td>3</td><td class="s">55</td><td class="s">55</td><td class="s">50</td></tr>
+    <tr><td>4</td><td class="s">60</td><td class="s">60</td><td class="s">52,5</td></tr>
+    <tr><td>5</td><td class="s">65</td><td class="s">65</td><td class="s">55</td></tr>
+    <tr><td>6</td><td class="s">70</td><td class="s">70</td><td class="s">57,5</td></tr>
+  </table>
+  <p class="note">Přírůstek: dřep a RDL +5 kg, bench +2,5 kg. Jakmile se série začnou blížit maximu (méně než 2 v rezervě), přejdi na fázi 2 dřív. Pokud je 45 kg úplně lehkých (zvládl bys 12+), přidávej první 2–3 týdny dvojnásobně.</p>
+</div>
+
+<div class="day">
+  <div class="dh"><span class="dn">Fáze 2 – dvojitá progrese (od 7. týdne)</span><span class="tag">4 × 6–8</span></div>
+  <table>
+    <tr><td class="n">1</td><td>Začni na nové váze se 4 × 6.</td></tr>
+    <tr><td class="n">2</td><td>Každý týden zkus přidat opakování (např. 7-6-6-6 → 7-7-7-6 …).</td></tr>
+    <tr><td class="n">3</td><td>Když dáš 4 × 8, přidej váhu (dřep/RDL +5 kg, bench +2,5 kg) a vrať se na 4 × 6.</td></tr>
+    <tr><td class="n">4</td><td>Když dvakrát po sobě nezvládneš ani 4 × 6, sniž váhu o 10 % a jeď znovu.</td></tr>
+  </table>
+  <p class="note">Šikmý bench a ostatní doplňkové cviky: stejný princip, rozsah 8–12, přidávej nejmenší možný krok.</p>
+</div>
+
+<div class="day">
+  <div class="dh"><span class="dn">Jak progrese funguje s barvou týdne</span></div>
+  <table>
+    <tr><td>🟢 Plný</td><td>Přidávám váhu / opakování podle pravidel výše.</td></tr>
+    <tr><td>🟠 Úsporný</td><td>Držím váhu z posledního týdne, jen 3 série. Nepřidávám.</td></tr>
+    <tr><td>🔴 / pauza</td><td>Po návratu začínám na 70–80 % poslední váhy a do 2–3 týdnů se vracím na původní.</td></tr>
+  </table>
+</div>
+
+<h2>Progrese – shyby</h2>
+<div class="day">
+  <p class="note" style="margin-top:0">Start: 2 čisté shyby. Negativní shyb = vyskočit / vylézt nahoru (brada nad hrazdou) a <b>pomalu se spouštět 4–5 s</b> až do natažených rukou. Pauza mezi sériemi 2 min.</p>
+  <table>
+    <tr><td><b>Týdny 1–4</b></td><td>4 série: <b>1 čistý shyb + 2 negativní</b></td></tr>
+    <tr><td><b>Týdny 5–8</b></td><td>4 série: <b>2 čisté + 2 negativní</b></td></tr>
+    <tr><td><b>Týdny 9–12</b></td><td>4 série: <b>3 čisté + 1 negativní</b>; když jde, přidej čistý do další série</td></tr>
+    <tr><td><b>Cíl</b></td><td>5 čistých v kuse → přejdi na 4 × 3–5 a přidávej opakování, později zátěž</td></tr>
+  </table>
+  <p class="note">Každé 4 týdny na začátku tréninku test: max čistých shybů, zapiš. Když se spouštění nedá zpomalit pod 3 s, sérii ukonči. Celkem max cca 12 negativních za trénink, dávají velkou svalovku. Švihnuté shyby se nepočítají.<br>🟠 týden: 3 série, stejná úroveň. 🔴 / pauza: doma přítahy s gumou, po návratu o úroveň níž.</p>
+</div>
+
+<h2>Progrese – doplňkové a izolované cviky</h2>
+<div class="day">
+  <div class="dh"><span class="dn">Princip: dvojitá progrese</span></div>
+  <table>
+    <tr><td class="n">1</td><td><b>Start:</b> zvol váhu, se kterou dáš spodní hranici rozsahu se 2–3 opakováními v rezervě.</td></tr>
+    <tr><td class="n">2</td><td>Každý trénink se snaž přidat aspoň 1 opakování v některé sérii.</td></tr>
+    <tr><td class="n">3</td><td>Když dáš <b>všechny série na horní hranici</b> s čistou technikou, přidej nejmenší krok a vrať se na spodní hranici.</td></tr>
+    <tr><td class="n">4</td><td><b>Moc velký skok</b> (typicky jednoručky po 2 kg): zůstaň na váze a jdi až o 3–5 opakování nad rozsah, teprve pak přidej.</td></tr>
+  </table>
+  <p class="note">Pauzy 60–90 s, biceps + triceps klidně jako superset. 🟠 týden: 2 série, stejná váha, nepřidávám. 🔴 týden: vynechávám.</p>
+</div>
+
+<div class="day">
+  <div class="dh"><span class="dn">Rozsahy a kroky</span></div>
+  <table>
+    <tr><td><b>Cvik</b></td><td class="s"><b>Rozsah</b></td><td class="s"><b>Krok</b></td></tr>
+    <tr><td>Šikmý bench</td><td class="s">4 × 8–10</td><td class="s">+2,5 kg</td></tr>
+    <tr><td>Přítahy velké činky</td><td class="s">4 × 8–10</td><td class="s">+2,5–5 kg</td></tr>
+    <tr><td>Tlak nad hlavu</td><td class="s">3 × 8–10</td><td class="s">+2,5 kg / +1 kg jednoručka</td></tr>
+    <tr><td>Bicepsový zdvih (osa / EZ)</td><td class="s">3 × 10–12</td><td class="s">+2,5 kg</td></tr>
+    <tr><td>Kladivové zdvihy</td><td class="s">3 × 10–12</td><td class="s">+1–2 kg / ruka</td></tr>
+    <tr><td>Triceps – kladka</td><td class="s">3 × 10–12</td><td class="s">+1 závaží</td></tr>
+    <tr><td>Francouzský tlak / overhead extenze</td><td class="s">3 × 10–12</td><td class="s">+1–2,5 kg</td></tr>
+    <tr><td>Kliky na bradlech</td><td class="s">3 × 6–12</td><td class="s">po 3 × 12 zátěž +2,5 kg</td></tr>
+    <tr><td>Face-pulls</td><td class="s">3 × 15–20</td><td class="s">+1 závaží</td></tr>
+    <tr><td>Výpony na lýtka</td><td class="s">3 × 12–15</td><td class="s">+5 kg</td></tr>
+    <tr><td>Dead bug</td><td class="s">3 × 8–12 / strana</td><td class="s">pomaleji → jednoručka 2–4 kg</td></tr>
+    <tr><td>Plank</td><td class="s">3 × 40–60 s</td><td class="s">po 60 s těžší varianta (nohy na lavici, RKC plank)</td></tr>
+  </table>
+  <p class="note">Face-pulls a výpony: technika přednostně – u face-pulls výdrž 1 s u obličeje, u výponů 1–2 s nahoře i dole. Když se kvalita zhorší, nepřidávej.</p>
+</div>
+
+<h2>Progrese – běh</h2>
+<div class="day">
+  <p class="note" style="margin-top:0">Vzdálenost zůstává do 5 km, zlepšuje se tempo při stejném úsilí. <b>Pohodové tempo</b> = dokážeš mluvit v celých větách. Hodinky nejsou potřeba, stačí tenhle test.</p>
+  <table>
+    <tr><td><b>Týdny 1–4</b></td><td>Všechny běhy pohodově, 3–5 km. Cíl je jen pravidelnost. V týdnu 4 v dobrý den <b>test 5 km</b> – svižně, ale ne na krev. Zapiš čas.</td></tr>
+    <tr><td><b>Týdny 5–8</b></td><td>Jeden běh týdně tempový: 1 km rozklus, <b>3 × 5 min svižně</b> (dají se říct jen krátké věty) / 2 min klus, zbytek výklus. Ostatní pohodově, jednou 4–6 zrychlení po 15–20 s na konci.</td></tr>
+    <tr><td><b>Týdny 9–12</b></td><td>Tempový běh: <b>2 × 10 min svižně</b> / 2 min klus, později 15–20 min souvisle. V týdnu 12 znovu test 5 km a porovnej.</td></tr>
+  </table>
+  <p class="note">Pak cyklus opakuj od týdnů 5–8. Tempový běh dělej jen v zeleném týdnu, v ostatních běhej pohodově. Neděle může být delší, pokud je chuť a čas.</p>
+</div>
+
+<h2>Návrat po nemoci nebo pauze</h2>
+<div class="ret">
+  <div><b>1. týden – 🔴</b>I když se cítíš dobře.</div>
+  <div><b>2. týden – 🟠</b>Váhy o 20–30 % níž.</div>
+  <div><b>3. týden – 🟢</b>Pokud je to v pohodě.</div>
+</div>
+<p class="note">Žádné dohánění ztraceného. Trénovat až bez horečky; při příznacích pod krkem (kašel, tlak na hrudi) počkat.</p>
+
+<h2>Pravidla</h2>
+<ul class="rules">
+  <li><b>Nikdy dvakrát po sobě.</b> Po vynechaném tréninku přijde aspoň minimální verze, i 10 minut.</li>
+  <li><b>Barvu týdne volím v neděli večer</b>, ne v průběhu týdne.</li>
+  <li><b>Rušné období předem</b> plánuju jako oranžové.</li>
+  <li><b>Běh nemusí být 5 km.</b> 3 km se počítají.</li>
+  <li><b>Měřím týdny, ne tréninky.</b> Cíl: žádný týden na nule.</li>
+</ul>
+
+<h2 id="trk-h">Přehled týdnů</h2>
+<div id="trk" class="grid"></div>
+<p class="legend">Klepnutím přepínáš: 🟢 → 🟠 → 🔴 → vynecháno → prázdné. Ukládá se jen v tomto prohlížeči.</p>
+</div>
+
+<script>
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===b));
+  document.querySelectorAll('.tier').forEach(s=>s.classList.toggle('on',s.id===b.dataset.t));
+}));
+const KEY='trenink-tydny', states=['','g','o','r','x'];
+let data={};
+try{data=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){data={}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){}}
+const grid=document.getElementById('trk');
+for(let i=1;i<=52;i++){
+  const b=document.createElement('button');
+  b.className='wk '+(data[i]||'');b.textContent='T'+i;
+  b.addEventListener('click',()=>{
+    const n=states[(states.indexOf(data[i]||'')+1)%states.length];
+    data[i]=n;b.className='wk '+n;save();
+  });
+  grid.appendChild(b);
+}
+</script>
+</body>
+</html>

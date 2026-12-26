@@ -42,6 +42,10 @@ data:
             icon: ntfy.png
 
     - Other:
+        - Trénink:
+            href: https://trenink.jklu-lab.eu
+            description: Training plan
+            icon: mdi-dumbbell
         - Mealie:
             href: https://recipes.jklu-lab.eu
             description: Recipes (suspended)

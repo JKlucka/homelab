@@ -1,0 +1,15 @@
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+  name: trenink
+  namespace: trenink
+spec:
+  entryPoints:
+    - websecure
+  routes:
+    - match: Host(`trenink.jklu-lab.eu`)
+      kind: Rule
+      services:
+        - name: trenink
+          port: 80
+  tls: {}
