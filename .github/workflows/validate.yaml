@@ -97,7 +97,7 @@ jobs:
         run: |
           # Extract and validate helm values from ArgoCD apps
           helm template traefik traefik/traefik --version 26.1.0 > /dev/null && echo "traefik OK"
-          helm template cert-manager jetstack/cert-manager --version v1.14.4 \
+          helm template cert-manager jetstack/cert-manager --version v1.17.4 \
             --set installCRDs=true > /dev/null && echo "cert-manager OK"
           helm template metallb metallb/metallb --version 0.14.5 > /dev/null && echo "metallb OK"
           helm template monitoring prometheus-community/kube-prometheus-stack \

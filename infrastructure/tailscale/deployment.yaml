@@ -37,3 +37,8 @@ spec:
                 - NET_ADMIN
           volumeMounts:
             - name: tun
+              mountPath: /dev/net/tun
+      volumes:
+        - name: tun
+          hostPath:
+            path: /dev/net/tun
